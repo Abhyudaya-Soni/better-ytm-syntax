@@ -121,7 +121,10 @@ tp-yt-paper-tabs.ytmusic-player-page {
 }
 
 /* ---------- Player bar as an editor status bar ---------- */
-ytmusic-player-bar {
+/* Better Lyrics clears the bar on the player page with #layout[player-ui-state],
+   so the bar needs the same specificity to keep its fill. */
+ytmusic-player-bar,
+#layout[player-ui-state] ytmusic-player-bar {
   background: var(--syn-accent) !important;
   --ytmusic-text-primary: var(--syn-panel);
   --ytmusic-text-secondary: rgb(10 12 16 / 0.75);
@@ -146,6 +149,37 @@ ytmusic-player-bar .ytSpecButtonShapeNextMono {
 #player-bar-background { display: none; }
 .image.ytmusic-player-bar, .thumbnail-image-wrapper.ytmusic-player-bar {
   border-radius: 4px;
+}
+
+/* ---------- Better Lyrics Shaders ----------
+ * Shaders draws the album art gradient behind the player page. Its own opacity
+ * fades it in and out, so the theme dims it with an overlay instead, and swaps
+ * the black backdrop for the editor background. The panels go translucent so
+ * the gradient reads as ambient light behind the editor.
+ */
+#better-lyrics-kawarp-backdrop-player {
+  background-color: var(--syn-bg) !important;
+}
+#better-lyrics-kawarp-player::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* light on the art side, darker behind the lyrics */
+  background: linear-gradient(90deg, rgb(13 16 21 / 0.1), rgb(13 16 21 / 0.55) 75%);
+}
+ytmusic-player-page:has(> #better-lyrics-kawarp-player) {
+  background: transparent !important;
+}
+ytmusic-player-page:has(> #better-lyrics-kawarp-player)::before {
+  display: none;
+}
+#layout[player-ui-state="PLAYER_PAGE_OPEN"] :is(#guide-wrapper, #nav-bar-background.ytmusic-app-layout) {
+  background: rgb(10 12 16 / 0.72) !important;
+  backdrop-filter: blur(18px);
+}
+#layout[player-ui-state="PLAYER_PAGE_OPEN"] :is(ytmusic-guide-renderer, #mini-guide, #mini-guide-background) {
+  background: transparent !important;
 }
 
 /* ---------- Lyrics ---------- */
@@ -192,12 +226,49 @@ ytmusic-player-bar .ytSpecButtonShapeNextMono {
 .blyrics--line {
   text-transform: lowercase;
   text-align: left;
-  border-radius: 6px;
-  padding: 0.3em 0.55em !important;
-  --blyrics-line-active-bg-color: rgb(121 192 255 / 0.07);
-  --blyrics-line-active-border-color: rgb(121 192 255 / 0.28);
   --blyrics-active-text-shadow: none;
   --blyrics-text-shadow: none;
+}
+
+/*
+ * Lines as code: a numbered gutter, the current line marked like an editor
+ * cursor line, and each line written as a call chain, "been.here.before();".
+ * JetBrains Mono is monospaced, so word-spacing: -1ch removes the spaces
+ * but keeps them as line-break points.
+ */
+.blyrics-container { counter-reset: syn-ln; }
+.blyrics-container > .blyrics--line {
+  counter-increment: syn-ln;
+  position: relative;
+  border-radius: 6px;
+  padding-left: 2.1em !important;
+}
+.blyrics--line::before {
+  content: counter(syn-ln);
+  position: absolute;
+  left: 0;
+  top: var(--blyrics-padding);
+  width: 3.2em;
+  text-align: right;
+  font-size: 0.5em;
+  line-height: calc(var(--blyrics-line-height) * 2em);
+  font-variant-numeric: tabular-nums;
+  color: #6e7681;
+}
+.blyrics--active::before { color: var(--syn-muted); }
+.blyrics--active:not(.blyrics--instrumental) {
+  background: rgb(121 192 255 / 0.07);
+  box-shadow: inset 2px 0 0 var(--syn-accent);
+}
+.blyrics--line:not(.blyrics--instrumental) .blyrics-bidi-run { word-spacing: -1ch; }
+.blyrics-bidi-run .blyrics-word-group { word-spacing: normal; }
+.blyrics--line:not(.blyrics--instrumental) .blyrics-bidi-run > .blyrics-word-group:not(:last-child)::after {
+  content: ".";
+  color: rgb(139 148 158 / 0.6);
+}
+.blyrics--line:not(.blyrics--instrumental) .blyrics-bidi-run > .blyrics-word-group:last-child::after {
+  content: "();";
+  color: rgb(139 148 158 / 0.6);
 }
 
 /*
