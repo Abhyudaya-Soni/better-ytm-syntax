@@ -1,0 +1,11 @@
+{
+  "id": "syntax-editor",
+  "title": "Syntax",
+  "description": "Lyrics as a syntax-highlighted code editor: monospace, lowercase, a colour per word, and a status-bar player.",
+  "creators": ["Abhyudaya-Soni"],
+  "minVersion": "3.0.0",
+  "hasShaders": false,
+  "version": "1.0.0",
+  "tags": ["dark", "monospace", "code", "minimal"],
+  "images": ["1.png"]
+}

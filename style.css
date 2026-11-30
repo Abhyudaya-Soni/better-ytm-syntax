@@ -1,0 +1,258 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap');
+
+/*
+ * Syntax: lyrics as a syntax-highlighted code editor.
+ *
+ * blyrics-letter-wave = false;
+ * blyrics-target-scroll-pos-ratio = 0.3;
+ */
+
+/* Palette. Swap these to retheme. */
+:root {
+  --syn-bg: #0d1015;
+  --syn-panel: #0a0c10;
+  --syn-raised: #161b22;
+  --syn-line: #1a2330;
+  --syn-border: #1f2630;
+  --syn-text: #e6edf3;
+  --syn-muted: #8b949e;
+  --syn-accent: #79c0ff;
+
+  --syn-keyword: #ff7b72;
+  --syn-ident: #e6edf3;
+  --syn-string: #a5d6ff;
+  --syn-number: #ffa657;
+  --syn-func: #79c0ff;
+  --syn-comment: #8b949e;
+  --syn-dim: 0.38;
+
+  --syn-font: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+/* ---------- YouTube Music colours ---------- */
+html:root, ytmusic-app {
+  --ytmusic-background: var(--syn-bg);
+  --ytmusic-general-background-a: var(--syn-raised);
+  --ytmusic-general-background-c: var(--syn-bg);
+  --ytmusic-brand-background-solid: var(--syn-raised);
+  --ytmusic-player-bar-background: var(--syn-accent);
+  --ytmusic-search-background: var(--syn-raised);
+  --ytmusic-text-primary: var(--syn-text);
+  --ytmusic-text-secondary: var(--syn-muted);
+  --ytmusic-brand-link-text: var(--syn-accent);
+}
+
+body, ytmusic-app {
+  background: var(--syn-bg) !important;
+}
+
+ytmusic-app-layout, ytmusic-app-layout * {
+  font-family: var(--syn-font) !important;
+}
+
+/* ---------- Nav bar ---------- */
+#nav-bar-background.ytmusic-app-layout {
+  background: var(--syn-panel) !important;
+  opacity: 1 !important;
+  border-bottom: 1px solid var(--syn-border);
+}
+#nav-bar-divider { display: none; }
+
+ytmusic-search-box .search-box,
+ytmusic-search-box #input-box {
+  border-radius: 6px !important;
+}
+ytmusic-search-box .search-box {
+  background: var(--syn-raised) !important;
+  border: 1px solid #2a323d !important;
+}
+
+/* ---------- Sidebar as a file explorer ---------- */
+#guide-wrapper, #mini-guide, ytmusic-guide-renderer, #mini-guide-background {
+  background: var(--syn-panel) !important;
+}
+#guide-wrapper.ytmusic-app, #mini-guide.ytmusic-app {
+  border-right: 1px solid var(--syn-border) !important;
+}
+ytmusic-guide-entry-renderer tp-yt-paper-item {
+  border-radius: 0 !important;
+  text-transform: lowercase;
+}
+ytmusic-guide-entry-renderer:hover tp-yt-paper-item {
+  background: var(--syn-raised) !important;
+}
+ytmusic-guide-entry-renderer[active] tp-yt-paper-item {
+  background: var(--syn-line) !important;
+  box-shadow: inset 2px 0 0 var(--syn-accent);
+}
+
+/* ---------- Player page ---------- */
+ytmusic-player-page::before {
+  background: var(--syn-bg) !important;
+  filter: none !important;
+}
+ytmusic-player-page {
+  background: var(--syn-bg) !important;
+}
+
+/* album art as an image tab: square corners, hairline border */
+ytmusic-player-page #player.ytmusic-player-page:not([video-mode]),
+ytmusic-player-page #thumbnail,
+ytmusic-player-page #song-image {
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+ytmusic-player-page #song-image {
+  outline: 1px solid #2a323d;
+  outline-offset: -1px;
+}
+
+/* tabs: up next / lyrics / related */
+tp-yt-paper-tab.ytmusic-player-page {
+  text-transform: lowercase !important;
+  letter-spacing: 0 !important;
+}
+tp-yt-paper-tabs.ytmusic-player-page {
+  border-bottom: 1px solid var(--syn-border);
+  --paper-tabs-selection-bar-color: var(--syn-accent);
+}
+.selection-bar.tp-yt-paper-tabs {
+  border-bottom: 2px solid var(--syn-accent) !important;
+}
+
+/* ---------- Player bar as an editor status bar ---------- */
+ytmusic-player-bar {
+  background: var(--syn-accent) !important;
+  --ytmusic-text-primary: var(--syn-panel);
+  --ytmusic-text-secondary: rgb(10 12 16 / 0.75);
+  --ytmusic-overlay-text-primary: var(--syn-panel);
+  --ytmusic-overlay-text-secondary: rgb(10 12 16 / 0.75);
+  --iron-icon-fill-color: var(--syn-panel);
+  --paper-slider-active-color: var(--syn-panel);
+  --paper-slider-knob-color: var(--syn-panel);
+  --paper-slider-container-color: rgb(10 12 16 / 0.25);
+  --paper-slider-secondary-color: rgb(10 12 16 / 0.4);
+  color: var(--syn-panel) !important;
+}
+ytmusic-player-bar yt-icon,
+ytmusic-player-bar tp-yt-paper-icon-button,
+ytmusic-player-bar yt-formatted-string,
+ytmusic-player-bar .time-info,
+ytmusic-player-bar a,
+ytmusic-player-bar .ytSpecButtonShapeNextMono {
+  color: var(--syn-panel) !important;
+  fill: var(--syn-panel) !important;
+}
+#player-bar-background { display: none; }
+.image.ytmusic-player-bar, .thumbnail-image-wrapper.ytmusic-player-bar {
+  border-radius: 4px;
+}
+
+/* ---------- Lyrics ---------- */
+:root {
+  --blyrics-font-size: 2.2rem;
+  --blyrics-font-weight: 500;
+  --blyrics-line-height: 1.4;
+  --blyrics-padding: 0.4rem;
+  --blyrics-scale: 1;
+  --blyrics-active-scale: 1;
+  --blyrics-translated-font-size: 1.3rem;
+  --blyrics-translated-font-weight: 400;
+
+  /* words snap on like keystrokes instead of sweeping */
+  --blyrics-animate-word-wobble: 0;
+  --blyrics-animate-highlight-swipe: 0;
+  --blyrics-highlight-glow-radius-from: 0.35rem;
+  --blyrics-highlight-glow-radius-to: 0;
+  --blyrics-highlight-glow-min-duration: 0.4s;
+
+  --blyrics-footer-bg-color: var(--syn-raised);
+  --blyrics-footer-border-color: var(--syn-border);
+  --blyrics-footer-text-color: var(--syn-muted);
+  --blyrics-footer-link-color: var(--syn-accent);
+  --blyrics-footer-font-family: var(--syn-font);
+}
+
+.blyrics-container {
+  --blyrics-line-opacity-after: 1 0.6 0.42 0.3 0.22;
+  --blyrics-line-opacity-before: 1 0.5 0.3;
+  --blyrics-line-hover-bg-color: rgb(255 255 255 / 0.04);
+  --blyrics-line-hover-opacity: 1;
+  --blyrics-instrumental-icon: "{ }";
+  --blyrics-instrumental-pulse-opacity: 0.5;
+  --blyrics-no-lyrics-text: "// no lyrics found";
+}
+
+.blyrics--line,
+.blyrics--translated,
+.blyrics--romanized {
+  --blyrics-font-family: var(--syn-font), var(--noto-sans-universal), monospace;
+}
+
+.blyrics--line {
+  text-transform: lowercase;
+  text-align: left;
+  border-radius: 6px;
+  padding: 0.3em 0.55em !important;
+  --blyrics-line-active-bg-color: rgb(121 192 255 / 0.07);
+  --blyrics-line-active-border-color: rgb(121 192 255 / 0.28);
+  --blyrics-active-text-shadow: none;
+  --blyrics-text-shadow: none;
+}
+
+/*
+ * Syntax colours, one per word by its place in the line.
+ * Later rules win: the first word reads as a keyword and the
+ * last as the function call.
+ */
+.blyrics--word {
+  --blyrics-lyric-active-color: var(--syn-ident);
+  --blyrics-lyric-inactive-color: rgb(from var(--syn-ident) r g b / var(--syn-dim));
+  --blyrics-glow-color: rgb(from var(--syn-ident) r g b / 0.35);
+}
+.blyrics-word-group:nth-child(4n+3) .blyrics--word {
+  --blyrics-lyric-active-color: var(--syn-number);
+  --blyrics-lyric-inactive-color: rgb(from var(--syn-number) r g b / var(--syn-dim));
+  --blyrics-glow-color: rgb(from var(--syn-number) r g b / 0.35);
+}
+.blyrics-word-group:nth-child(3n+2) .blyrics--word {
+  --blyrics-lyric-active-color: var(--syn-string);
+  --blyrics-lyric-inactive-color: rgb(from var(--syn-string) r g b / var(--syn-dim));
+  --blyrics-glow-color: rgb(from var(--syn-string) r g b / 0.35);
+}
+.blyrics-word-group:nth-child(5n+1) .blyrics--word {
+  --blyrics-lyric-active-color: var(--syn-keyword);
+  --blyrics-lyric-inactive-color: rgb(from var(--syn-keyword) r g b / var(--syn-dim));
+  --blyrics-glow-color: rgb(from var(--syn-keyword) r g b / 0.35);
+}
+.blyrics-word-group:last-child .blyrics--word {
+  --blyrics-lyric-active-color: var(--syn-func);
+  --blyrics-lyric-inactive-color: rgb(from var(--syn-func) r g b / var(--syn-dim));
+  --blyrics-glow-color: rgb(from var(--syn-func) r g b / 0.45);
+}
+
+/* background vocals and translations read as comments */
+.blyrics-background-lyric,
+.blyrics-background-lyric .blyrics--word {
+  --blyrics-lyric-active-color: var(--syn-comment);
+  --blyrics-lyric-inactive-color: rgb(from var(--syn-comment) r g b / 0.5);
+  font-style: italic;
+}
+.blyrics--translated,
+.blyrics--romanized {
+  color: var(--syn-comment);
+  font-style: italic;
+  text-transform: none;
+  --blyrics-translated-active-color: #b1bac4;
+  --blyrics-romanized-bg-color: transparent;
+}
+
+.blyrics--instrumental {
+  --blyrics-lyric-inactive-color: rgb(from var(--syn-muted) r g b / 0.5);
+  --blyrics-lyric-active-color: var(--syn-accent);
+}
+
+.blyrics-credits {
+  color: var(--syn-comment);
+  font-style: italic;
+}
