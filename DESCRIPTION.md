@@ -15,3 +15,7 @@ Edit the variables at the top of the theme: `--syn-accent` for the accent, and `
 ## Limits
 
 The lyrics renderer draws on a canvas and skips `::before`/`::after`, so the theme can't add dots between words or `();` at line ends.
+
+## With Better Lyrics Shaders
+
+The album art gradient shows through as ambient light behind the editor, darker on the lyrics side so the code stays readable. For the intended look, download this theme's shader config from its store page and import it in the Shaders popup. It slows the motion down and keeps the colours soft.
