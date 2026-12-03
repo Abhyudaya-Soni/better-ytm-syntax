@@ -35,7 +35,7 @@ html:root, ytmusic-app {
   --ytmusic-general-background-a: var(--syn-raised);
   --ytmusic-general-background-c: var(--syn-bg);
   --ytmusic-brand-background-solid: var(--syn-raised);
-  --ytmusic-player-bar-background: var(--syn-accent);
+  --ytmusic-player-bar-background: var(--syn-panel);
   --ytmusic-search-background: var(--syn-raised);
   --ytmusic-text-primary: var(--syn-text);
   --ytmusic-text-secondary: var(--syn-muted);
@@ -120,31 +120,30 @@ tp-yt-paper-tabs.ytmusic-player-page {
   border-bottom: 2px solid var(--syn-accent) !important;
 }
 
-/* ---------- Player bar as an editor status bar ---------- */
-/* Better Lyrics clears the bar on the player page with #layout[player-ui-state],
-   so the bar needs the same specificity to keep its fill. */
+/* ---------- Player bar as an editor status bar ----------
+ * A dark bar like the editor panels, with the accent on the top edge and the
+ * progress bar. It leaves YouTube's own light text alone, so it stays readable
+ * whatever markup YouTube ships for the bar.
+ * Better Lyrics clears the bar on the player page with #layout[player-ui-state],
+ * so the bar needs the same specificity to keep its fill.
+ */
 ytmusic-player-bar,
 #layout[player-ui-state] ytmusic-player-bar {
-  background: var(--syn-accent) !important;
-  --ytmusic-text-primary: var(--syn-panel);
-  --ytmusic-text-secondary: rgb(10 12 16 / 0.75);
-  --ytmusic-overlay-text-primary: var(--syn-panel);
-  --ytmusic-overlay-text-secondary: rgb(10 12 16 / 0.75);
-  --iron-icon-fill-color: var(--syn-panel);
-  --paper-slider-active-color: var(--syn-panel);
-  --paper-slider-knob-color: var(--syn-panel);
-  --paper-slider-container-color: rgb(10 12 16 / 0.25);
-  --paper-slider-secondary-color: rgb(10 12 16 / 0.4);
-  color: var(--syn-panel) !important;
+  background: rgb(10 12 16 / 0.92) !important;
+  box-shadow: inset 0 1px 0 var(--syn-border), inset 0 2px 0 rgb(121 192 255 / 0.35);
+  --paper-slider-active-color: var(--syn-accent);
+  --paper-slider-knob-color: var(--syn-accent);
+  --paper-slider-container-color: var(--syn-border);
+  --paper-slider-secondary-color: #2a323d;
 }
-ytmusic-player-bar yt-icon,
-ytmusic-player-bar tp-yt-paper-icon-button,
-ytmusic-player-bar yt-formatted-string,
-ytmusic-player-bar .time-info,
-ytmusic-player-bar a,
-ytmusic-player-bar .ytSpecButtonShapeNextMono {
-  color: var(--syn-panel) !important;
-  fill: var(--syn-panel) !important;
+ytmusic-player-bar .time-info {
+  font-variant-numeric: tabular-nums;
+}
+/* YouTube sets its red progress gradient on the slider itself */
+#progress-bar.ytmusic-player-bar {
+  --paper-slider-active-color: var(--syn-accent) !important;
+  --paper-slider-knob-color: var(--syn-accent) !important;
+  --paper-slider-knob-start-color: var(--syn-accent) !important;
 }
 #player-bar-background { display: none; }
 .image.ytmusic-player-bar, .thumbnail-image-wrapper.ytmusic-player-bar {
